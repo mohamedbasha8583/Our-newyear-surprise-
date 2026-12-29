@@ -1,184 +1,316 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Universe Called Us ✨</title>
+<title>For Thangoo ♡</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--pink:#f1c4e9;
+--lav:#c8a6ed;
+--gold:#f4d6a0;
+--bg:#120e20;
 }
-
-body {
-  min-height: 100vh;
-  overflow: hidden;
-  font-family: 'Poppins', sans-serif;
-  background: radial-gradient(
-    circle at top,
-    #49366f,
-    #211831 55%,
-    #100d1c
-  );
-  color: #fff;
+body{
+background:radial-gradient(ellipse at top,#493366,var(--bg) 70%);
+color:white;font-family:Poppins,sans-serif;
+min-height:100vh;overflow-x:hidden;
 }
-
-.stars {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
+button,input{font-family:inherit}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;color:white;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+.screen{
+display:none;position:relative;z-index:1;
+min-height:100vh;width:100%;padding:55px 20px;
+align-items:center;justify-content:center;
+flex-direction:column;text-align:center;
+animation:fade .7s ease;
 }
-
-.star {
-  position: absolute;
-  color: #fff;
-  animation: twinkle 3s infinite ease-in-out;
+.screen.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1,h2,.serif{font-family:'Playfair Display',serif}
+h1{font-size:clamp(37px,9vw,62px);line-height:1.25;font-weight:500}
+h1 em{color:var(--pink)}
+h2{font-size:32px;font-weight:500;color:var(--pink)}
+p{line-height:1.9}
+.small{font-size:10px;letter-spacing:4px;color:#d7bce9;margin-bottom:20px}
+.sub{font-size:13px;color:#d7c8e2;margin-top:18px}
+.moon{font-size:75px;filter:drop-shadow(0 0 25px #eac8ff);animation:float 4s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-13px)}}
+.btn{
+border:1px solid #e9cafa;border-radius:50px;
+padding:14px 25px;margin:12px 5px;
+background:linear-gradient(135deg,#a77ac2,#73518f);
+color:white;letter-spacing:1px;font-size:11px;
+cursor:pointer;box-shadow:0 0 20px #c79be744;
 }
-
-@keyframes twinkle {
-  0%,100% { opacity: .25; transform: scale(.7); }
-  50% { opacity: 1; transform: scale(1.3); }
+.btn:active{transform:scale(.96)}
+.input{
+background:#ffffff12;border:1px solid #cda9df;
+border-radius:12px;padding:14px;color:white;
+width:min(290px,90%);outline:none;text-align:center;
+margin-top:20px;
 }
-
-.container {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 25px;
-  position: relative;
-  z-index: 2;
+.input::placeholder{color:#c9b6d7}
+.card{
+background:#ffffff0c;border:1px solid #ffffff25;
+border-radius:20px;padding:23px;
+backdrop-filter:blur(12px);
+width:min(420px,100%);margin:15px auto;
 }
-
-.moon {
-  font-size: 85px;
-  margin-bottom: 25px;
-  filter: drop-shadow(0 0 25px #e7c8ff);
-  animation: float 4s ease-in-out infinite;
+.heart{font-size:65px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.teddy{font-size:100px;margin:15px}
+.footer{font-size:9px;letter-spacing:2px;color:#baa5cb;margin-top:30px}
+.timeline{width:min(430px,100%);text-align:left;margin-top:25px}
+.event{
+padding:18px 20px;margin:12px 0;
+border-left:2px solid var(--pink);
+background:#ffffff0b;border-radius:0 15px 15px 0;
 }
-
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
+.event b{color:var(--pink);font-family:'Playfair Display',serif;font-size:21px}
+.event p{font-size:12px;color:#d6c5e2}
+.grid{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;width:min(430px,100%);margin:20px auto;
 }
-
-.small {
-  color: #d8c1f5;
-  font-size: 11px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  margin-bottom: 20px;
+.photo{
+aspect-ratio:1/1;border:1px dashed #cba8df;
+background:#ffffff0d;border-radius:16px;
+display:flex;align-items:center;justify-content:center;
+flex-direction:column;font-size:30px;color:#d8c1e8;
 }
-
-h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(38px, 9vw, 65px);
-  font-weight: 500;
-  line-height: 1.2;
-  color: #f9eaff;
-  text-shadow: 0 0 25px #c99aff66;
+.photo span{font-size:10px;margin-top:8px}
+.gift{
+border:1px solid #dcbce9;background:#ffffff0c;
+border-radius:15px;padding:18px 5px;
+color:white;font-size:28px;cursor:pointer;
 }
-
-h1 span {
-  font-style: italic;
-  color: #e9bce8;
+.gift small{display:block;font-size:10px;margin-top:7px}
+.nav{position:fixed;top:12px;right:12px;z-index:5}
+.nav button{font-size:10px;padding:9px 13px}
+#toast{
+position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+background:#65477b;padding:12px 20px;border-radius:25px;
+z-index:10;display:none;font-size:12px;
 }
-
-.subtitle {
-  margin-top: 20px;
-  color: #d1c2df;
-  font-size: 13px;
-  font-weight: 300;
-  line-height: 2;
-}
-
-button {
-  margin-top: 38px;
-  padding: 16px 30px;
-  border: 1px solid #e9cafa;
-  border-radius: 40px;
-  color: white;
-  background: linear-gradient(135deg,#9b71b9,#73518f);
-  font-family: inherit;
-  font-size: 12px;
-  letter-spacing: 1px;
-  box-shadow: 0 0 25px #c79be755;
-  cursor: pointer;
-  transition: .3s;
-}
-
-button:active {
-  transform: scale(.95);
-}
-
-.footer {
-  position: absolute;
-  bottom: 25px;
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #bca9d0;
-}
-
+@media(max-width:350px){.grid{gap:7px}.screen{padding:45px 14px}}
 </style>
 </head>
-
 <body>
 
-<div class="stars" id="stars"></div>
+<div id="stars"></div>
+<div id="toast"></div>
 
-<main class="container">
+<!-- PASSWORD -->
+<section class="screen active" id="lock">
+<div class="moon">🌙</div>
+<p class="small">A SECRET LITTLE PLACE</p>
+<div class="teddy">🧸</div>
+<h1>Hey <em>Thangoo!</em></h1>
+<div class="card">
+<p>When did we see each other for the first time?</p>
+<input class="input" id="answer" placeholder="Your answer..." autocomplete="off">
+<br>
+<button class="btn" onclick="unlock()">UNLOCK MY UNIVERSE ♡</button>
+<p id="wrong" style="font-size:11px;color:#f4b8d7;margin-top:10px"></p>
+</div>
+<p class="footer">A LITTLE UNIVERSE MADE FOR YOU</p>
+</section>
 
-  <div class="moon">🌙</div>
+<!-- HOME -->
+<section class="screen" id="home">
+<div class="moon">🌙</div>
+<p class="small">A LITTLE SOMETHING FOR YOU</p>
+<h1>A Universe<br><em>Called Us</em> ✨</h1>
+<p class="sub">Somewhere between a thousand stars,<br>my favourite place is still you.</p>
+<button class="btn" onclick="go('question')">ENTER OUR UNIVERSE ✦</button>
+<p class="footer">MADE WITH LOVE · 2027</p>
+</section>
 
-  <p class="small">A little something for you</p>
+<!-- TEDDY QUESTION -->
+<section class="screen" id="question">
+<div class="teddy">🧸💗</div>
+<p class="small">A VERY IMPORTANT QUESTION</p>
+<h2>Hey Thangoo...</h2>
+<p class="sub">Do you want to open this little surprise?</p>
+<button class="btn" onclick="go('welcome')">YES! 💗</button>
+<button class="btn" id="noBtn" onclick="sayNo()">NO 🙈</button>
+<p id="noMessage" class="sub"></p>
+</section>
 
-  <h1>
-    A Universe<br>
-    <span>Called Us</span> ✨
-  </h1>
+<!-- WELCOME -->
+<section class="screen" id="welcome">
+<div class="heart">💗</div>
+<p class="small">A NEW CHAPTER BEGINS</p>
+<h1>Happy New Year,<br><em>My Favourite Person</em></h1>
+<div class="card">
+Another year, another collection of memories.<br>
+And here's a tiny universe dedicated to you, Thangoo. ✨
+</div>
+<button class="btn" onclick="go('timeline')">OUR LITTLE STORY →</button>
+</section>
 
-  <p class="subtitle">
-    Somewhere between a thousand stars,<br>
-    my favourite place is still you.
-  </p>
+<!-- TIMELINE -->
+<section class="screen" id="timeline">
+<p class="small">A FEW BEAUTIFUL MOMENTS</p>
+<h2>Our Little Story ♡</h2>
+<div class="timeline">
+<div class="event">💬 <b>14 August 2024</b><p>Our first conversation.</p></div>
+<div class="event">📞 <b>30 April 2025</b><p>Our first call.</p></div>
+<div class="event">🌷 <b>14 November 2025</b><p>The day we met for the first time.</p></div>
+<div class="event">🎂 <b>23 July</b><p>My Thangoo's birthday.</p></div>
+</div>
+<button class="btn" onclick="go('gallery')">OUR MEMORIES →</button>
+</section>
 
-  <button onclick="enterUniverse()">
-    ENTER OUR UNIVERSE ✦
-  </button>
+<!-- PHOTO GALLERY -->
+<section class="screen" id="gallery">
+<p class="small">LITTLE MOMENTS, BIG MEMORIES</p>
+<h2>Our Memories 📸</h2>
+<p class="sub">10 little spaces waiting for your photos.</p>
+<div class="grid" id="photos">
+<div class="photo">♡<span>Memory 01</span></div>
+<div class="photo">♡<span>Memory 02</span></div>
+<div class="photo">♡<span>Memory 03</span></div>
+<div class="photo">♡<span>Memory 04</span></div>
+<div class="photo">♡<span>Memory 05</span></div>
+<div class="photo">♡<span>Memory 06</span></div>
+<div class="photo">♡<span>Memory 07</span></div>
+<div class="photo">♡<span>Memory 08</span></div>
+<div class="photo">♡<span>Memory 09</span></div>
+<div class="photo">♡<span>Memory 10</span></div>
+</div>
+<button class="btn" onclick="go('letter')">A LETTER FOR YOU →</button>
+</section>
 
-  <p class="footer">
-    MADE WITH LOVE · 2027
-  </p>
+<!-- LOVE LETTER -->
+<section class="screen" id="letter">
+<div class="moon">💌</div>
+<p class="small">WORDS FROM MY HEART</p>
+<h2>Dear Thangoo...</h2>
+<div class="card">
+<p style="color:#d9c5e6">[YOUR PERSONAL LOVE LETTER WILL GO HERE]</p>
+<p style="margin-top:15px">With love, always ♡</p>
+</div>
+<button class="btn" onclick="go('song')">OUR SONG →</button>
+</section>
 
-</main>
+<!-- SONG -->
+<section class="screen" id="song">
+<div class="moon">🎶</div>
+<p class="small">A SONG THAT REMINDS ME OF YOU</p>
+<h2>Our Little Melody</h2>
+<div class="card">
+<p>[YOUR FAVOURITE SONG WILL GO HERE]</p>
+<p style="font-size:11px;color:#cdb7dc">Song link can be added later.</p>
+</div>
+<button class="btn" onclick="go('reasons')">10 LITTLE REASONS →</button>
+</section>
+
+<!-- REASONS -->
+<section class="screen" id="reasons">
+<p class="small">A LITTLE BOX OF LOVE</p>
+<h2>10 Reasons ♡</h2>
+<p class="sub">Tap each gift to discover a little message.</p>
+<div class="grid" id="gifts"></div>
+<button class="btn" onclick="go('secret')">ONE LAST SURPRISE →</button>
+</section>
+
+<!-- HIDDEN MESSAGE -->
+<section class="screen" id="secret">
+<div class="teddy">🧸💌</div>
+<p class="small">A SECRET JUST FOR YOU</p>
+<h2>One more thing...</h2>
+<div class="card">
+<p>Out of all the stars in this universe, this little corner was made just for you, Thangoo. ♡</p>
+<button class="btn" onclick="reveal()">REVEAL SECRET ✨</button>
+<p id="secretText" style="display:none;color:#f5d5f1;margin-top:15px">You are the main character of this little universe. 💗</p>
+</div>
+<button class="btn" onclick="go('finale')">CELEBRATE 2027 →</button>
+</section>
+
+<!-- FINALE -->
+<section class="screen" id="finale">
+<div class="moon">🎆</div>
+<p class="small">A BRAND NEW CHAPTER</p>
+<h1>2027<br><em>With You</em> ♡</h1>
+<div class="heart">💗</div>
+<div class="card">
+<h2>Happy New Year, Thangoo!</h2>
+<p class="sub">May this year bring you endless happiness, beautiful memories and countless reasons to smile.</p>
+<p style="margin-top:15px">You deserve all the magic. ✨</p>
+</div>
+<button class="btn" onclick="go('home')">REVISIT OUR UNIVERSE ↻</button>
+<p class="footer">FOREVER A LITTLE UNIVERSE ♡</p>
+</section>
 
 <script>
-
-const stars = document.getElementById("stars");
-
-for (let i = 0; i < 65; i++) {
-  const star = document.createElement("span");
-  star.className = "star";
-  star.innerHTML = "✦";
-  star.style.left = Math.random() * 100 + "%";
-  star.style.top = Math.random() * 100 + "%";
-  star.style.fontSize = (Math.random() * 10 + 5) + "px";
-  star.style.animationDelay = Math.random() * 3 + "s";
-  stars.appendChild(star);
+// Stars
+for(let i=0;i<90;i++){
+let s=document.createElement('span');
+s.className='star';s.textContent='✦';
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+s.style.fontSize=(Math.random()*9+5)+'px';
+s.style.animationDelay=Math.random()*4+'s';
+document.getElementById('stars').appendChild(s);
 }
 
-function enterUniverse() {
-  alert("Our little universe is just beginning... 💜✨");
+// Navigation
+function go(id){
+document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
 }
 
+// Secret answer
+function unlock(){
+let a=document.getElementById('answer').value.trim().toLowerCase();
+if(a==='july 23'||a==='23 july'||a==='july 23rd'||a==='23/07'||a==='23-07'){
+go('home');
+}else{
+document.getElementById('wrong').textContent='Oops! Try again, Thangoo 🧸💗';
+}
+}
+document.getElementById('answer').addEventListener('keydown',e=>{
+if(e.key==='Enter')unlock();
+});
+
+// Teddy no button
+let noCount=0;
+function sayNo(){
+noCount++;
+document.getElementById('noMessage').textContent=
+noCount===1?'HOW DARE YOU?! 😭🧸':
+'Only YES is allowed, Thangoo! 💗';
+document.getElementById('noBtn').style.display='none';
+}
+
+// Gifts
+const gifts=document.getElementById('gifts');
+for(let i=1;i<=10;i++){
+let b=document.createElement('button');
+b.className='gift';
+b.innerHTML='🎁<small>Reason '+i+'</small>';
+b.onclick=()=>toast('A special reason for you is coming soon! 💗');
+gifts.appendChild(b);
+}
+
+function reveal(){
+document.getElementById('secretText').style.display='block';
+}
+
+function toast(msg){
+let t=document.getElementById('toast');
+t.textContent=msg;t.style.display='block';
+setTimeout(()=>t.style.display='none',2200);
+}
 </script>
-
 </body>
 </html>
